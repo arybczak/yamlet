@@ -437,11 +437,11 @@ test_floats = do
     (encodeText (Sci.scientific 1 10001))
   assertEqual
     "exponent beyond Int"
-    "1.0e+9223372036854775808\n"
+    (T.pack ("1.0e+" <> show (toInteger (maxBound :: Int) + 1) <> "\n"))
     (encodeText (Sci.scientific 10 maxBound))
   assertEqual
     "negative exponent beyond Int"
-    "-1.23e+9223372036854775810\n"
+    (T.pack ("-1.23e+" <> show (toInteger (maxBound :: Int) + 3) <> "\n"))
     (encodeText (Sci.scientific (-1230) maxBound))
   assertEqual
     "zero with a large exponent"
