@@ -229,16 +229,16 @@ test_typeErrors = do
     "negation of minBound"
     (Just (1, 1, "the fraction is out of the range of the type"))
     . errorOf
-    $ decodeText @(Ratio Int) "{numerator: -9223372036854775808, denominator: -1}"
+    $ decodeText @(Ratio Int64) "{numerator: -9223372036854775808, denominator: -1}"
   assertEqual
     "minBound as the denominator"
     (Just (1, 1, "the fraction is out of the range of the type"))
     . errorOf
-    $ decodeText @(Ratio Int) "{numerator: 1, denominator: -9223372036854775808}"
+    $ decodeText @(Ratio Int64) "{numerator: 1, denominator: -9223372036854775808}"
   assertEqual
     "minBound reduced"
     (Right (negate 4611686018427387904 % 1))
-    (decodeText @(Ratio Int) "{numerator: -9223372036854775808, denominator: 2}")
+    (decodeText @(Ratio Int64) "{numerator: -9223372036854775808, denominator: 2}")
   assertEqual
     "fixed from an integer"
     (Right 3)
